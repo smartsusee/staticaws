@@ -1,11 +1,12 @@
 import React from "react";
 import "./App.css";
 import logo from "./img/logo.jpg"; // import logo
+import { useNavigate } from "react-router-dom";
 
 function App() {
+  const navigate = useNavigate();
   return (
     <div className="app">
-
       {/* Navbar */}
       <nav className="navbar">
         <img src={logo} alt="Logo" className="logo" />
@@ -15,6 +16,13 @@ function App() {
           <li>About</li>
           <li>Services</li>
           <li>Contact</li>
+          <li
+            onClick={() => {
+              navigate("/dummy");
+            }}
+          >
+            dummy
+          </li>
         </ul>
       </nav>
 
@@ -22,9 +30,7 @@ function App() {
       <main className="main-content">
         <section className="hero">
           <h1>Welcome to My React App </h1>
-          <p>
-            Clean layout with logo navbar and improved footer design.
-          </p>
+          <p>Clean layout with logo navbar and improved footer design.</p>
           <button className="btn">Get Started</button>
         </section>
       </main>
@@ -57,7 +63,6 @@ function App() {
           © 2026 MyWebsite | All Rights Reserved
         </div>
       </footer>
-
     </div>
   );
 }
